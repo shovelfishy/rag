@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans Variable", system-ui, sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: monospace;
+  --text-ui: 0.9375rem;
+  --leading-body: 1.55;
+  --tracking-display: -0.045em;
+
+  --color-ink: #162f2b;
+  --color-muted: #5d6e69;
+  --color-brand: #0c6a58;
+  --color-line: #d8e0db;
+  --color-paper: #fafbf8;
+  --color-danger: #a5311e;
+
+  --breakpoint-desktop: 761px;
+  --container-page: 1150px;
+  --container-question: 820px;
+  --radius-card: 14px;
+  --shadow-composer: 0 2px 4px #192e2606, 0 8px 24px #192e2608;
+}
+
+@layer base {
+  h2 {
+    @apply text-lg/body font-[650] tracking-tight;
+  }
+
+  button, summary {
+    @apply cursor-pointer focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-[#359381];
+  }
+}
+
+/* ReactMarkdown generates these elements from questions and answers. */
+@layer components {
+  .markdown {
+    :is(ul, ol, blockquote, pre) { margin: revert; }
+    :is(p, ul, ol, blockquote) { margin-bottom: 0.9em; }
+    :is(ul, ol) { list-style: revert; padding-left: 1.4em; }
+    :is(h1, h2, h3, h4) { @apply mt-[1em] mb-[0.5em] text-[1.08em] leading-[1.4] font-[650]; }
+    h1 { @apply tracking-display; }
+    :is(pre, table) { @apply block max-w-full overflow-x-auto; }
+    pre { @apply bg-paper p-3; }
+    table { @apply border-separate border-spacing-[2px]; }
+    :is(td, th) { @apply border-b border-line p-1.5 text-left; }
+    a { @apply text-brand underline; }
+
+    > :first-child { margin-top: 0; }
+    > :last-child { margin-bottom: 0; }
+  }
+}
+
+/* Keep these overrides alongside KaTeX's unlayered styles. */
+.markdown .katex { font-size: 1.1em; }
+.markdown .katex-display, .markdown .katex:not(.katex-display .katex) {
+  @apply max-w-full overflow-x-auto overflow-y-hidden py-[0.1em];
+}
+.markdown .katex:not(.katex-display .katex) { @apply inline-block align-middle; }
