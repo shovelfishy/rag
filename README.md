@@ -48,7 +48,7 @@ uv run evaluate
 uv run evaluate --dataset minerva --cases 3
 uv run evaluate --dataset textbook --cases 1 5 8 --strategy top5
 uv run evaluate --dataset textbook --cases 1 5 8 --strategy window
-uv run evaluate --dataset textbook --cases '{"textbook": [3, 12], "textbook": [5, 9, 17]}' --strategy window
+uv run evaluate --dataset all --cases '{"textbook": [3, 12], "minerva": [5, 9, 17]}' --strategy window
 uv run evaluate --help
 ```
 
